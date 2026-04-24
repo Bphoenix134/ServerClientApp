@@ -22,11 +22,4 @@ class MessageService(
             println("Error parsing message: ${e.message}")
         }
     }
-
-    fun printAllMessage() {
-        println("--- ALL MESSAGES ---")
-        repository.getAllMessages().forEach { message ->
-            println("[${message.timestamp}] ${message.clientId}: ${message.message}")
-        }
-    }
 }

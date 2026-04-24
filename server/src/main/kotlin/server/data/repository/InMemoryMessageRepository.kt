@@ -9,6 +9,4 @@ class InMemoryMessageRepository: MessageRepository {
     override fun sendMessage(message: Message) {
         messages.add(message)
     }
-
-    override fun getAllMessages(): List<Message> = messages
 }
