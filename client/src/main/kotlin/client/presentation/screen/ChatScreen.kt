@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import client.presentation.components.StatusText
 import client.presentation.vm.ChatViewModel
 import client.presentation.vm.state.ConnectionState
+import utils.formatTime
 
 @Composable
 fun ChatScreen(viewModel: ChatViewModel) {

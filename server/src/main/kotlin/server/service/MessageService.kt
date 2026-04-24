@@ -16,7 +16,7 @@ class MessageService(
 
             repository.sendMessage(message)
 
-            println("[${message.timestamp}] ${message.clientId}: ${message.message}")
+            println("[${formatTime(message.timestamp)}] ${message.clientId}: ${message.message}")
 
         } catch (e: Exception) {
             println("Error parsing message: ${e.message}")
