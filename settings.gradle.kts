@@ -1,4 +1,4 @@
-rootProject.name = "ServerClientApp"
+rootProject.name = "ClientServerApp"
 
 include(":shared")
 include(":client")
