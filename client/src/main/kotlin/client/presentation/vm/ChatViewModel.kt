@@ -12,6 +12,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
 import java.util.UUID
 
 class ChatViewModel(
@@ -25,6 +26,37 @@ class ChatViewModel(
     private val scope = CoroutineScope(job + Dispatchers.IO)
 
     private val clientId = UUID.randomUUID().toString()
+
+    init {
+        observeIncoming()
+    }
+
+    private fun observeIncoming() {
+        scope.launch {
+            socket.incoming.collect { json ->
+                try {
+                    val dto = Json.decodeFromString<MessageDto>(json)
+
+                    val message = Message(
+                        timestamp = dto.timestamp,
+                        message = dto.message,
+                        clientId = dto.clientId
+                    )
+
+                    val current = _state.value
+
+                    _state.value = current.copy(
+                        messages = current.messages + message
+                    )
+
+                } catch (e: Exception) {
+                    _state.value = _state.value.copy(
+                        connectionState = ConnectionState.ERROR
+                    )
+                }
+            }
+        }
+    }
 
     fun onIpChange(value: String) {
         _state.value = _state.value.copy(ip = value)
@@ -70,9 +102,8 @@ class ChatViewModel(
 
         scope.launch {
             socket.disconnect()
-            _state.value = current.copy(
-                connectionState = ConnectionState.DISCONNECTED
-            )
+
+            _state.value = ChatUiState()
         }
     }
 
