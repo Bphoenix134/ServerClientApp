@@ -2,8 +2,11 @@ package client.presentation.screen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -38,11 +41,17 @@ fun ChatScreen(viewModel: ChatViewModel) {
                 modifier = Modifier.padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "Chat Client",
+                        style = MaterialTheme.typography.h6
+                    )
 
-                Text(
-                    text = "Chat Client",
-                    style = MaterialTheme.typography.h6
-                )
+                    StatusText(state.connectionState)
+                }
 
                 if (state.connectionState != ConnectionState.CONNECTED) {
 
@@ -88,16 +97,9 @@ fun ChatScreen(viewModel: ChatViewModel) {
                             }
                         )
                     }
-
-                    StatusText(state.connectionState)
                 }
 
                 else {
-
-                    Text(
-                        text = "Connected",
-                        style = MaterialTheme.typography.subtitle1
-                    )
 
                     OutlinedTextField(
                         value = state.message,
@@ -132,6 +134,19 @@ fun ChatScreen(viewModel: ChatViewModel) {
                         )
                     ) {
                         Text("Disconnect")
+                    }
+
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                    ) {
+                        items(state.messages) { msg ->
+                            Text(
+                                text = "[${formatTime(msg.timestamp)}] ${msg.clientId ?: "unknown"}: ${msg.message}",
+                                style = MaterialTheme.typography.body2,
+                                modifier = Modifier.padding(4.dp)
+                            )
+                        }
                     }
                 }
             }
