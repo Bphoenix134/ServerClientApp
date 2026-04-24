@@ -58,6 +58,7 @@ class WebSocketClient {
         } finally {
             isConnected = false
             session = null
+            _incoming.close()
         }
     }
 
