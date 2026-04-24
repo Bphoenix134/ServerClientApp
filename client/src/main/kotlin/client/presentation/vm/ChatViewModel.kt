@@ -4,6 +4,7 @@ import client.data.network.WebSocketClient
 import client.domain.usecase.SendMessageUseCase
 import client.presentation.vm.state.ChatUiState
 import client.presentation.vm.state.ConnectionState
+import data.dto.MessageDto
 import domain.model.Message
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

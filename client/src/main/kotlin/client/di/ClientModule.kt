@@ -2,7 +2,6 @@ package client.di
 
 import client.data.network.WebSocketClient
 import client.data.repository.MessageRepositoryImpl
-import client.domain.repository.MessageRepository
 import client.domain.usecase.SendMessageUseCase
 import client.presentation.vm.ChatViewModel
 

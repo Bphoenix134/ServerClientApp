@@ -1,4 +1,4 @@
-package client.data.dto
+package data.dto
 
 import kotlinx.serialization.Serializable
 
